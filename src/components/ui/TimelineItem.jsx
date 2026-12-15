@@ -25,7 +25,7 @@ const TimelineItem = ({
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="lg:sticky lg:top-32 lg:self-start lg:text-right"
       >
-        <h3 className="text-2xl font-bold leading-tight text-cream md:text-[1.75rem]">
+        <h3 className="text-2xl font-bold leading-tight text-snow md:text-[1.75rem]">
           {role}
         </h3>
 
@@ -34,12 +34,12 @@ const TimelineItem = ({
             href={companyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-block text-lg font-medium text-gold hover:underline"
+            className="mt-3 inline-block text-lg font-medium text-accent hover:underline"
           >
             {company}
           </a>
         ) : (
-          <p className="mt-3 text-lg font-medium text-gold">{company}</p>
+          <p className="mt-3 text-lg font-medium text-accent">{company}</p>
         )}
 
         <p className="mt-2 text-muted">{duration}</p>
@@ -47,14 +47,14 @@ const TimelineItem = ({
 
       <div ref={ref} className="relative pl-10">
         {/* Line fills as you scroll, with a glowing head */}
-        <div className="absolute bottom-0 left-0 top-0 w-0.5 bg-night" />
+        <div className="absolute bottom-0 left-0 top-0 w-0.5 bg-ink" />
         <motion.div
           style={{ scaleY: progress }}
-          className="absolute bottom-0 left-0 top-0 w-0.5 origin-top bg-linear-to-b from-teal to-gold"
+          className="absolute bottom-0 left-0 top-0 w-0.5 origin-top bg-linear-to-b from-transparent to-accent"
         />
         <motion.div
           style={{ top }}
-          className="absolute -left-1.75 -mt-2 h-4 w-4 rounded-full bg-gold shadow-[0_0_24px_6px] shadow-gold/50"
+          className="absolute -left-1.75 -mt-2 h-4 w-4 rounded-full bg-accent shadow-[0_0_24px_6px] shadow-accent/50"
         />
 
         <ul className="space-y-6 py-3">

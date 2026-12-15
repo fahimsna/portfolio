@@ -6,7 +6,7 @@ import portfolioData from "../../data/portfolioData";
 
 const Experience = () => {
   return (
-    <section id="experience" className="overflow-x-clip py-28 bg-tide">
+    <section id="experience" className="overflow-x-clip py-28 bg-ink">
       <Container>
         <SectionTitle subtitle="Career" title="Work Experience" />
 

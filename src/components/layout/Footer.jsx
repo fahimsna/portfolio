@@ -11,15 +11,15 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-dusk border-t border-line">
+    <footer className="bg-ink border-t border-line">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Left */}
 
           <div>
-            <h2 className="text-2xl font-bold text-cream">
+            <h2 className="text-2xl font-bold text-snow">
               Fahim
-              <span className="text-gold">.</span>
+              <span className="text-accent">.</span>
             </h2>
 
             <p className="text-muted mt-2">Full Stack Developer</p>
@@ -33,7 +33,7 @@ const Footer = () => {
               aria-label="GitHub"
               target="_blank"
               rel="noreferrer"
-              className="text-muted hover:text-gold transition"
+              className="text-muted hover:text-accent transition"
             >
               <FaGithub />
             </a>
@@ -43,7 +43,7 @@ const Footer = () => {
               aria-label="LinkedIn"
               target="_blank"
               rel="noreferrer"
-              className="text-muted hover:text-gold transition"
+              className="text-muted hover:text-accent transition"
             >
               <FaLinkedin />
             </a>
@@ -51,7 +51,7 @@ const Footer = () => {
             <a
               href={`mailto:${contact.email}`}
               aria-label="Email"
-              className="text-muted hover:text-gold transition"
+              className="text-muted hover:text-accent transition"
             >
               <FaEnvelope />
             </a>
@@ -62,9 +62,9 @@ const Footer = () => {
           <button
             onClick={scrollTop}
             aria-label="Back to top"
-            className="w-12 h-12 rounded-full bg-coral hover:bg-coral flex items-center justify-center transition"
+            className="w-12 h-12 rounded-full bg-snow hover:bg-accent flex items-center justify-center transition"
           >
-            <FaArrowUp className="text-night" />
+            <FaArrowUp className="text-ink" />
           </button>
         </div>
 

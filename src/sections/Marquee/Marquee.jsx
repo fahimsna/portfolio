@@ -44,7 +44,7 @@ const Marquee = () => {
   return (
     <div
       aria-hidden="true"
-      className="overflow-hidden border-y border-line/80 bg-night py-6 md:py-8"
+      className="overflow-hidden border-y border-line/80 bg-ink py-6 md:py-8"
     >
       <motion.div
         style={{ x, skewX: reduced ? 0 : skewX }}
@@ -56,11 +56,11 @@ const Marquee = () => {
               <span
                 key={i}
                 className={`flex items-center whitespace-nowrap font-display text-3xl font-bold md:text-5xl ${
-                  i % 2 ? "text-outline" : "text-cream"
+                  i % 2 ? "text-outline" : "text-snow"
                 }`}
               >
                 {word}
-                <span className="mx-8 h-2 w-2 rounded-full bg-coral md:mx-12" />
+                <span className="mx-8 h-2 w-2 rounded-full bg-accent md:mx-12" />
               </span>
             ))}
           </div>

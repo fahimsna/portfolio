@@ -38,10 +38,10 @@ const CopyEmail = () => {
   return (
     <button
       onClick={copy}
-      className="inline-flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-night/60 px-6 py-3 font-semibold text-cream transition hover:border-teal hover:text-gold"
+      className="inline-flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-ink/60 px-6 py-3 font-semibold text-snow transition hover:border-accent hover:text-accent"
     >
       <span aria-live="polite">{copied ? "Email Copied" : "Copy Email"}</span>
-      {copied ? <FaCheck className="text-gold" /> : <FaCopy />}
+      {copied ? <FaCheck className="text-accent" /> : <FaCopy />}
     </button>
   );
 };
@@ -50,9 +50,9 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-night py-32"
+      className="relative overflow-hidden bg-ink py-32"
     >
-      <div className="aurora pointer-events-none absolute left-1/2 top-1/4 h-100 w-200 max-w-full -translate-x-1/2 rounded-full bg-teal/15 blur-[130px]" />
+      <div className="aurora pointer-events-none absolute left-1/2 top-1/4 h-100 w-200 max-w-full -translate-x-1/2 rounded-full bg-accent/15 blur-[130px]" />
       <Constellation />
 
       <Container>

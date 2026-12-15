@@ -38,13 +38,13 @@ const cards = [
 
 const About = () => {
   return (
-    <section id="about" className="overflow-x-clip bg-dusk py-28 text-cream">
+    <section id="about" className="overflow-x-clip bg-ink py-28 text-snow">
       <Container>
         <SectionTitle subtitle="Get To Know Me" title="About Me" />
 
         <ScrollWords
           text={portfolioData.about.description}
-          className="mx-auto max-w-3xl text-center font-display text-base font-medium leading-relaxed text-cream md:text-xl md:leading-relaxed"
+          className="mx-auto max-w-3xl text-center font-display text-base font-medium leading-relaxed text-snow md:text-xl md:leading-relaxed"
         />
 
         <div className="mt-20 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -61,11 +61,11 @@ const About = () => {
               }}
               viewport={{ once: true, amount: 0.2 }}
             >
-              <Tilt className="spotlight group h-full rounded-3xl border border-line bg-card p-8 transition-colors duration-300 hover:border-teal/60">
-                <div className="flex h-13 w-13 items-center justify-center rounded-2xl border border-teal/40 bg-teal/10 text-gold transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-coral group-hover:text-night">
+              <Tilt className="spotlight group h-full rounded-3xl border border-line bg-graphite p-8 transition-colors duration-300 hover:border-accent/60">
+                <div className="flex h-13 w-13 items-center justify-center rounded-2xl border border-accent/40 bg-accent/10 text-accent transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-ink">
                   <Icon size={24} />
                 </div>
-                <h3 className="mt-6 text-lg font-bold text-cream">{title}</h3>
+                <h3 className="mt-6 text-lg font-bold text-snow">{title}</h3>
                 <p className="mt-3 text-sm leading-6 text-muted">
                   {text}
                 </p>

@@ -30,7 +30,6 @@ const projects = [
       "Render",
     ],
     image: nexplay,
-    accent: "#e9c46a",
     github: "https://github.com/fahimsna/NexPlay",
     live: "https://nex-play-mu.vercel.app/",
   },
@@ -59,7 +58,6 @@ const projects = [
       "Render",
     ],
     image: disaster,
-    accent: "#f2937a",
     github: "https://github.com/fahimsna/disaster-relief-coordination-system",
     live: "https://disaster-relief-coordination-system-steel.vercel.app/",
   },
@@ -84,7 +82,6 @@ const projects = [
       "Render",
     ],
     image: gontobbo,
-    accent: "#45b8aa",
     live: "https://gontobbo-chi.vercel.app/",
   },
 
@@ -109,7 +106,6 @@ const projects = [
       "GitHub",
     ],
     image: studentms,
-    accent: "#f4a261",
     github: "https://github.com/fahimsna/Student-Management-System",
     live: "https://student-management-system-mocha-gamma.vercel.app/",
   },
@@ -131,7 +127,6 @@ const projects = [
       "Vercel",
     ],
     image: todo,
-    accent: "#45b8aa",
     live: "https://to-do-list-app-pi-steel.vercel.app/",
   },
 
@@ -143,7 +138,6 @@ const projects = [
       "A lightweight browser-based Rock Paper Scissors game built with HTML, CSS and JavaScript with an interactive and responsive gameplay experience.",
     technologies: ["HTML5", "CSS3", "JavaScript", "Git", "GitHub", "Vercel"],
     image: rps,
-    accent: "#f2937a",
     live: "https://rock-paper-scissors-zeta-dun.vercel.app/",
   },
 ];

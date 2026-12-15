@@ -3,22 +3,17 @@
 @theme {
   --font-display: "Space Grotesk", sans-serif;
 
-  /* Palette: coolors.co/palette/264653-2a9d8f-e9c46a-f4a261-e76f51 */
-  --color-teal: #2a9d8f;
-  --color-gold: #e9c46a;
-  --color-sand: #f4a261;
-  --color-coral: #e76f51;
+  /* The whole site uses four colours. Change --color-accent to re-theme it
+     (Constellation.jsx holds the same blue for the canvas). */
+  --color-ink: #0a0b0f;
+  --color-graphite: #14161d;
+  --color-snow: #f4f5f7;
+  --color-accent: #5b7fff;
 
-  /* Surfaces: #264653 and darker shades of it */
-  --color-night: #12232b;
-  --color-dusk: #162c35;
-  --color-tide: #1a343f;
-  --color-card: #213e4a;
-  --color-line: #37596a;
-
-  --color-cream: #faf4e6;
-  --color-soft: #d6dfdd;
-  --color-muted: #a8bbbf;
+  /* Greys are just snow at lower strength */
+  --color-soft: color-mix(in srgb, var(--color-snow) 80%, var(--color-ink));
+  --color-muted: color-mix(in srgb, var(--color-snow) 60%, var(--color-ink));
+  --color-line: color-mix(in srgb, var(--color-snow) 13%, var(--color-ink));
 }
 
 /* In the base layer so Tailwind utilities can override these defaults. */
@@ -39,8 +34,8 @@
 
     font-family: "Inter", sans-serif;
 
-    background: var(--color-night);
-    color: var(--color-cream);
+    background: var(--color-ink);
+    color: var(--color-snow);
 
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -85,8 +80,8 @@
 ================================ */
 
 ::selection {
-  background: var(--color-gold);
-  color: var(--color-night);
+  background: var(--color-accent);
+  color: var(--color-ink);
 }
 
 /* ================================
@@ -98,7 +93,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-night);
+  background: var(--color-ink);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -107,11 +102,11 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-teal);
+  background: var(--color-accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -131,8 +126,8 @@
 
 .text-outline {
   /* Fill painted over the stroke hides the font's overlapping contours. */
-  color: var(--color-night);
-  -webkit-text-stroke: 3px #3f6b76;
+  color: var(--color-ink);
+  -webkit-text-stroke: 3px #3a3d49;
   paint-order: stroke fill;
 }
 
@@ -149,7 +144,7 @@
   pointer-events: none;
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(233 196 106 / 0.14),
+    rgb(91 127 255 / 0.14),
     transparent 70%
   );
   opacity: 0;
@@ -194,12 +189,10 @@
 
 .ring-sweep {
   background: conic-gradient(
-    #264653,
-    #2a9d8f 20%,
-    #e9c46a 40%,
-    #f4a261 60%,
-    #e76f51 80%,
-    #264653
+    var(--color-line) 0 35%,
+    var(--color-accent) 70%,
+    var(--color-snow) 90%,
+    var(--color-line)
   );
   animation: spin 6s linear infinite;
 }
@@ -214,17 +207,25 @@
 
 /* Skills: 18 icons, 0.32s apart, so the wave loops seamlessly at 5.76s */
 .skill-icon {
-  color: #7d979e;
+  color: #7c7f89;
   animation: skill-wave 5.76s var(--delay) infinite both;
 }
 
 .skill:hover .skill-icon {
   animation: none;
-  color: var(--brand);
-  filter: drop-shadow(0 0 16px var(--brand));
+  color: var(--color-accent);
+  filter: drop-shadow(0 0 16px var(--color-accent));
 }
 
 /* Projects */
+.project-glow {
+  background-image: radial-gradient(
+    80% 110% at 100% 0%,
+    rgb(91 127 255 / 0.2),
+    transparent 70%
+  );
+}
+
 .preview-image {
   transition: object-position 1.2s ease-out;
 }
@@ -250,7 +251,7 @@
 }
 
 .email-link {
-  background: linear-gradient(90deg, #faf4e6 0 35%, #e9c46a 45%, #e76f51 55%, #faf4e6 65%);
+  background: linear-gradient(90deg, #f4f5f7 0 38%, #5b7fff 50%, #f4f5f7 62%);
   background-size: 250% 100%;
   background-clip: text;
   -webkit-background-clip: text;
@@ -269,13 +270,13 @@
   0%,
   34%,
   100% {
-    color: #7d979e;
+    color: #7c7f89;
     filter: none;
     transform: none;
   }
   12% {
-    color: var(--brand);
-    filter: drop-shadow(0 0 14px var(--brand));
+    color: var(--color-accent);
+    filter: drop-shadow(0 0 14px var(--color-accent));
     transform: scale(1.12);
   }
 }
@@ -302,6 +303,6 @@
   }
 
   .skill-icon {
-    color: var(--brand);
+    color: var(--color-accent);
   }
 }

@@ -50,7 +50,7 @@ const Constellation = ({ className = "" }) => {
     };
 
     const line = (a, b, alpha) => {
-      ctx.strokeStyle = `rgba(42, 157, 143, ${alpha * 1.6})`;
+      ctx.strokeStyle = `rgba(91, 127, 255, ${alpha * 1.3})`;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
@@ -94,7 +94,7 @@ const Constellation = ({ className = "" }) => {
         }
       }
 
-      ctx.fillStyle = "rgba(233, 196, 106, 0.7)";
+      ctx.fillStyle = "rgba(244, 245, 247, 0.55)";
       for (const n of nodes) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
@@ -106,11 +106,11 @@ const Constellation = ({ className = "" }) => {
         p.t += 0.018 * step;
         const x = p.a.x + (p.b.x - p.a.x) * p.t;
         const y = p.a.y + (p.b.y - p.a.y) * p.t;
-        ctx.fillStyle = "rgba(231, 111, 81, 0.3)";
+        ctx.fillStyle = "rgba(91, 127, 255, 0.3)";
         ctx.beginPath();
         ctx.arc(x, y, 6, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#f4a261";
+        ctx.fillStyle = "#f4f5f7";
         ctx.beginPath();
         ctx.arc(x, y, 1.9, 0, Math.PI * 2);
         ctx.fill();

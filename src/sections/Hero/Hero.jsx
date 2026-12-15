@@ -26,14 +26,7 @@ import profile from "../../assets/images/profile.webp";
 
 const title = "Full Stack Developer";
 
-const orbitIcons = [
-  { icon: FaReact, color: "#61dafb" },
-  { icon: FaNodeJs, color: "#6cc24a" },
-  { icon: SiMongodb, color: "#47a248" },
-  { icon: SiExpress, color: "#e2e8f0" },
-  { icon: SiTailwindcss, color: "#38bdf8" },
-  { icon: FaJs, color: "#f7df1e" },
-];
+const orbitIcons = [FaReact, FaNodeJs, SiMongodb, SiExpress, SiTailwindcss, FaJs];
 
 const socials = [
   { icon: FaGithub, label: "GitHub", href: contact.github },
@@ -64,11 +57,11 @@ const TypedTitle = () => {
   }, [typed, deleting, reduced]);
 
   return (
-    <p className="min-h-8 font-display text-xl font-bold text-cream md:text-2xl">
+    <p className="min-h-8 font-display text-xl font-bold text-snow md:text-2xl">
       <span className="sr-only">{title}</span>
       <span aria-hidden="true">
         {reduced ? title : typed}
-        <span className="ml-1 inline-block animate-pulse text-gold">|</span>
+        <span className="ml-1 inline-block animate-pulse text-accent">|</span>
       </span>
     </p>
   );
@@ -76,16 +69,16 @@ const TypedTitle = () => {
 
 const Portrait = () => (
   <Tilt max={12} className="relative aspect-square w-[min(80vw,27rem)]">
-    <div className="absolute inset-[8%] rounded-full bg-teal/20 blur-3xl" />
+    <div className="absolute inset-[8%] rounded-full bg-accent/20 blur-3xl" />
 
     {/* Orbit: the ring turns, each icon counter-turns to stay upright */}
-    <div className="absolute inset-[5%] rounded-full border border-dashed border-teal/40" />
+    <div className="absolute inset-[5%] rounded-full border border-dashed border-accent/40" />
     <div className="orbit absolute inset-[5%]">
-      {orbitIcons.map(({ icon: Icon, color }, i) => {
+      {orbitIcons.map((Icon, i) => {
         const angle = (i / orbitIcons.length) * Math.PI * 2;
         return (
           <span
-            key={color}
+            key={i}
             className="absolute -ml-5.5 -mt-5.5 h-11 w-11"
             style={{
               left: `${50 + Math.cos(angle) * 50}%`,
@@ -93,8 +86,7 @@ const Portrait = () => (
             }}
           >
             <span
-              className="orbit-item flex h-full w-full items-center justify-center rounded-full border border-line bg-card text-xl shadow-lg shadow-black/40"
-              style={{ color }}
+              className="orbit-item flex h-full w-full items-center justify-center rounded-full border border-line bg-graphite text-xl text-soft shadow-lg shadow-black/40"
             >
               <Icon />
             </span>
@@ -111,7 +103,7 @@ const Portrait = () => (
         width="760"
         height="760"
         fetchPriority="high"
-        className="relative h-full w-full rounded-full border-4 border-night object-cover"
+        className="relative h-full w-full rounded-full border-4 border-ink object-cover grayscale transition duration-700 hover:grayscale-0"
       />
     </div>
   </Tilt>
@@ -137,10 +129,10 @@ const Hero = () => {
     <section
       ref={ref}
       id="home"
-      className="relative min-h-svh overflow-hidden bg-night"
+      className="relative min-h-svh overflow-hidden bg-ink"
     >
-      <div className="aurora pointer-events-none absolute -left-40 top-[5%] h-130 w-130 rounded-full bg-teal/15 blur-[130px]" />
-      <div className="aurora aurora-late pointer-events-none absolute -bottom-40 -right-25 h-130 w-130 rounded-full bg-coral/15 blur-[130px]" />
+      <div className="aurora pointer-events-none absolute -left-40 top-[5%] h-130 w-130 rounded-full bg-accent/15 blur-[130px]" />
+      <div className="aurora aurora-late pointer-events-none absolute -bottom-40 -right-25 h-130 w-130 rounded-full bg-accent/15 blur-[130px]" />
       <Constellation />
 
       <Container>
@@ -152,19 +144,19 @@ const Hero = () => {
             <div>
               <motion.p
                 {...rise(0.1)}
-                className="font-semibold text-gold"
+                className="font-semibold text-accent"
               >
                 Hello, I'm
               </motion.p>
 
               <h1
                 aria-label="Fahim Shahriar Nur"
-                className="mt-3 text-[clamp(2.25rem,4.8vw,4rem)] font-bold leading-[1.08] tracking-tight text-cream"
+                className="mt-3 text-[clamp(2.25rem,4.8vw,4rem)] font-bold leading-[1.08] tracking-tight text-snow"
               >
                 <span className="block">
                   <RevealText text="Fahim" delay={0.2} />
                 </span>
-                <span className="block text-gold">
+                <span className="block text-accent">
                   <RevealText text="Shahriar Nur" delay={0.38} />
                 </span>
               </h1>
@@ -185,7 +177,7 @@ const Hero = () => {
                 <Magnetic>
                   <a
                     href="#projects"
-                    className="shine group inline-flex items-center gap-3 rounded-xl bg-coral px-6 py-3 font-semibold text-night transition hover:bg-sand hover:shadow-[0_0_40px_-6px] hover:shadow-coral/70"
+                    className="shine group inline-flex items-center gap-3 rounded-xl bg-snow px-6 py-3 font-semibold text-ink transition hover:bg-accent hover:shadow-[0_0_40px_-6px] hover:shadow-accent/70"
                   >
                     View My Work
                     <FaArrowRight className="transition-transform group-hover:translate-x-1" />
@@ -195,7 +187,7 @@ const Hero = () => {
                 <Magnetic>
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-3 rounded-xl border border-line bg-night/60 px-6 py-3 font-semibold text-cream transition hover:border-teal hover:text-gold"
+                    className="inline-flex items-center gap-3 rounded-xl border border-line bg-ink/60 px-6 py-3 font-semibold text-snow transition hover:border-accent hover:text-accent"
                   >
                     Contact Me
                     <FaEnvelope />
@@ -214,7 +206,7 @@ const Hero = () => {
                     target={href.startsWith("http") ? "_blank" : undefined}
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="p-3 text-xl text-muted transition hover:-translate-y-1 hover:text-gold"
+                    className="p-3 text-xl text-muted transition hover:-translate-y-1 hover:text-accent"
                   >
                     <Icon />
                   </a>

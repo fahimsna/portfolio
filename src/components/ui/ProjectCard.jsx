@@ -47,30 +47,6 @@ const techIcons = {
   CSS3: <FaCode />,
 };
 
-const techColors = {
-  React: "text-cyan-400",
-  "React.js": "text-cyan-400",
-  Vite: "text-purple-400",
-  "Tailwind CSS": "text-cyan-300",
-  JavaScript: "text-yellow-300",
-  Node: "text-green-400",
-  "Node.js": "text-green-400",
-  Express: "text-gray-300",
-  "Express.js": "text-gray-300",
-  MongoDB: "text-green-500",
-  Mongoose: "text-red-400",
-  Stripe: "text-indigo-400",
-  Axios: "text-purple-300",
-  JWT: "text-orange-300",
-  "REST API": "text-blue-300",
-  Git: "text-orange-400",
-  GitHub: "text-white",
-  Vercel: "text-white",
-  Render: "text-cyan-300",
-  HTML5: "text-orange-500",
-  CSS3: "text-blue-400",
-};
-
 /* Shared by every project, so they say nothing about this one. */
 const commonTech = new Set(["Git", "GitHub", "Vercel", "Render", "Axios"]);
 
@@ -80,13 +56,13 @@ const Preview = ({ project, className = "" }) => (
     target="_blank"
     rel="noopener noreferrer"
     aria-label={`Open ${project.title}`}
-    className={`preview flex flex-col overflow-hidden border border-line bg-night ${className}`}
+    className={`preview flex flex-col overflow-hidden border border-line bg-ink ${className}`}
   >
-    <span className="flex h-8 shrink-0 items-center gap-1.5 bg-night px-3">
-      <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
-      <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-      <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
-      <span className="ml-3 min-w-0 truncate rounded-full bg-night/70 px-3 py-0.5 text-[11px] text-muted">
+    <span className="flex h-8 shrink-0 items-center gap-1.5 bg-ink px-3">
+      <span className="h-2.5 w-2.5 rounded-full bg-line" />
+      <span className="h-2.5 w-2.5 rounded-full bg-line" />
+      <span className="h-2.5 w-2.5 rounded-full bg-line" />
+      <span className="ml-3 min-w-0 truncate rounded-full bg-ink/70 px-3 py-0.5 text-[11px] text-muted">
         {new URL(project.live).host}
       </span>
     </span>
@@ -102,11 +78,11 @@ const Preview = ({ project, className = "" }) => (
 
 const Details = ({ project }) => (
   <>
-    <p className="text-sm font-semibold" style={{ color: project.accent }}>
+    <p className="text-sm font-semibold text-accent">
       {project.category}
     </p>
 
-    <h3 className="mt-2 text-2xl font-bold text-cream lg:text-[1.75rem]">
+    <h3 className="mt-2 text-2xl font-bold text-snow lg:text-[1.75rem]">
       {project.title}
     </h3>
 
@@ -118,9 +94,9 @@ const Details = ({ project }) => (
         .map((tech) => (
           <span
             key={tech}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line/70 bg-night/50 px-2.5 py-1.5 text-xs text-soft"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line/70 bg-ink/50 px-2.5 py-1.5 text-xs text-soft"
           >
-            <span className={techColors[tech] || "text-muted"}>
+            <span className="text-muted">
               {techIcons[tech] || <FaCode />}
             </span>
             {tech}
@@ -133,7 +109,7 @@ const Details = ({ project }) => (
         href={project.live}
         target="_blank"
         rel="noopener noreferrer"
-        className="shine inline-flex items-center gap-2 rounded-xl bg-coral px-4 py-2.5 text-sm font-semibold text-night transition hover:bg-sand"
+        className="shine inline-flex items-center gap-2 rounded-xl bg-snow px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-accent"
       >
         Live Demo
         <FaExternalLinkAlt className="text-xs" />
@@ -144,7 +120,7 @@ const Details = ({ project }) => (
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-cream transition hover:border-teal hover:text-gold"
+          className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-snow transition hover:border-accent hover:text-accent"
         >
           <FaGithub />
           GitHub
@@ -156,15 +132,10 @@ const Details = ({ project }) => (
 
 /* `wide` is the full-width card used in the stack; otherwise a compact one. */
 const ProjectCard = ({ project, wide = false }) => {
-  const glow = {
-    backgroundImage: `radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, ${project.accent} 34%, transparent), transparent 70%)`,
-  };
-
   if (wide) {
     return (
       <article
-        style={glow}
-        className="project-wide grid grid-cols-1 overflow-hidden rounded-3xl border border-line/60 bg-card shadow-2xl shadow-black/50 lg:grid-cols-[0.85fr_1.15fr]"
+        className="project-glow project-wide grid grid-cols-1 overflow-hidden rounded-3xl border border-line/60 bg-graphite shadow-2xl shadow-black/50 lg:grid-cols-[0.85fr_1.15fr]"
       >
         <div className="order-2 flex min-w-0 flex-col justify-center p-6 sm:p-10 lg:order-1">
           <Details project={project} />
@@ -181,8 +152,7 @@ const ProjectCard = ({ project, wide = false }) => {
 
   return (
     <article
-      style={glow}
-      className="flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-line/60 bg-card"
+      className="project-glow flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-line/60 bg-graphite"
     >
       <div className="px-6 pt-6 sm:px-8 sm:pt-8">
         <Preview project={project} className="h-56 rounded-2xl sm:h-72" />
