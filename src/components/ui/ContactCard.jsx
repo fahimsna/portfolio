@@ -1,17 +1,23 @@
 const ContactCard = ({ icon, title, value, link }) => {
+  const Tag = link ? "a" : "div";
+
   return (
-    <a
-      href={link}
-      target={link.startsWith("http") ? "_blank" : "_self"}
-      rel="noreferrer"
-      className="bg-[#111827] border border-slate-800 rounded-3xl p-6 hover:border-cyan-400 transition block"
+    <Tag
+      {...(link && { href: link, target: "_blank", rel: "noreferrer" })}
+      className={`group flex items-center gap-5 rounded-3xl border border-slate-800 bg-[#111827]/90 p-6 transition duration-300 ${
+        link ? "hover:-translate-y-2 hover:border-cyan-400" : ""
+      }`}
     >
-      <div className="text-cyan-400 text-3xl mb-4">{icon}</div>
-
-      <h3 className="text-white text-xl font-semibold">{title}</h3>
-
-      <p className="text-slate-400 mt-2 break-all">{value}</p>
-    </a>
+      <span className="text-3xl text-cyan-400 transition duration-300 group-hover:scale-110">
+        {icon}
+      </span>
+      <span className="min-w-0">
+        <span className="block font-display text-lg font-semibold text-white">
+          {title}
+        </span>
+        <span className="block break-words text-slate-400">{value}</span>
+      </span>
+    </Tag>
   );
 };
 

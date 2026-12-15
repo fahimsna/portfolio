@@ -1,60 +1,66 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
-
 @import "tailwindcss";
 
-/* ================================
-   GLOBAL
-================================ */
-
-html {
-  scroll-behavior: smooth;
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+/* In the base layer so Tailwind utilities can override these defaults. */
+@layer base {
+  /* ================================
+     GLOBAL
+  ================================ */
 
-  font-family: "Inter", sans-serif;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 3rem;
+  }
 
-  background: #020617;
-  color: #f8fafc;
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+    font-family: "Inter", sans-serif;
 
-/* ================================
-   HEADINGS
-================================ */
+    background: #020617;
+    color: #f8fafc;
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Space Grotesk", sans-serif;
-}
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-/* ================================
-   LINKS
-================================ */
+  /* ================================
+     HEADINGS
+  ================================ */
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Space Grotesk", sans-serif;
+  }
 
-/* ================================
-   BUTTONS / FORM ELEMENTS
-================================ */
+  /* ================================
+     LINKS
+  ================================ */
 
-button,
-input,
-textarea,
-select {
-  font-family: "Inter", sans-serif;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ================================
+     BUTTONS / FORM ELEMENTS
+  ================================ */
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: "Inter", sans-serif;
+  }
 }
 
 /* ================================
@@ -62,8 +68,8 @@ select {
 ================================ */
 
 ::selection {
-  background: #38bdf8;
-  color: white;
+  background: #22d3ee;
+  color: #020617;
 }
 
 /* ================================
@@ -85,4 +91,200 @@ select {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #475569;
+}
+
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ================================
+   EFFECTS
+================================ */
+
+/* Clips text while it rises in; padding leaves room for descenders. */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.04em 0.03em 0.16em;
+  margin: -0.04em -0.03em -0.16em;
+}
+
+.text-outline {
+  /* Fill painted over the stroke hides the font's overlapping contours. */
+  color: #030712;
+  -webkit-text-stroke: 3px #3b5673;
+  paint-order: stroke fill;
+}
+
+/* Cursor-following glow. Position comes from --mx / --my. */
+.spotlight {
+  position: relative;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(34 211 238 / 0.16),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Light sweep across primary buttons */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.65) 50%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+}
+
+.shine:hover::after {
+  transform: translateX(100%);
+  transition: transform 0.7s ease-out;
+}
+
+.orbit {
+  animation: spin 36s linear infinite;
+}
+
+.orbit-item {
+  animation: spin 36s linear infinite reverse;
+}
+
+.ring-sweep {
+  background: conic-gradient(
+    #1e3a5f,
+    #22d3ee 20%,
+    #3b82f6 35%,
+    #1e3a5f 55%,
+    #22d3ee 80%,
+    #1e3a5f
+  );
+  animation: spin 6s linear infinite;
+}
+
+.aurora {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.aurora-late {
+  animation-delay: -7s;
+}
+
+/* Skills: 14 icons, 0.32s apart, so the wave loops seamlessly at 4.48s */
+.skill-icon {
+  color: #64748b;
+  animation: skill-wave 4.48s var(--delay) infinite both;
+}
+
+.skill:hover .skill-icon {
+  animation: none;
+  color: var(--brand);
+  filter: drop-shadow(0 0 16px var(--brand));
+}
+
+/* Projects */
+.preview-image {
+  transition: object-position 1.2s ease-out;
+}
+
+@media (hover: hover) {
+  .preview:hover .preview-image {
+    object-position: bottom;
+    transition: object-position 5s ease-in-out;
+  }
+}
+
+/* Only pin where the whole card fits on screen */
+@media (min-width: 1280px) and (min-height: 660px),
+  (min-width: 1024px) and (min-height: 860px) {
+  .stack-item {
+    position: sticky;
+    top: calc(6rem + var(--i) * 0.9rem);
+  }
+
+  .project-wide {
+    height: min(38rem, calc(100vh - 10.5rem));
+  }
+}
+
+.email-link {
+  background: linear-gradient(90deg, #f8fafc 0 40%, #22d3ee 50%, #f8fafc 60%);
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: email-sweep 5s linear infinite;
+}
+
+@keyframes drift {
+  to {
+    translate: 90px 60px;
+    scale: 1.2;
+  }
+}
+
+@keyframes skill-wave {
+  0%,
+  34%,
+  100% {
+    color: #64748b;
+    filter: none;
+    transform: none;
+  }
+  12% {
+    color: var(--brand);
+    filter: drop-shadow(0 0 14px var(--brand));
+    transform: scale(1.12);
+  }
+}
+
+@keyframes email-sweep {
+  from {
+    background-position: 125% 0;
+  }
+  to {
+    background-position: -42% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .skill-icon {
+    color: var(--brand);
+  }
 }

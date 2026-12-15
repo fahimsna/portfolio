@@ -1,12 +1,24 @@
+import { motion } from "framer-motion";
+import RevealText from "../effects/RevealText";
+
 const SectionTitle = ({ title, subtitle }) => {
   return (
     <div className="mb-12 text-center">
-      <p className="text-cyan-400 font-semibold uppercase tracking-widest">
+      <motion.p
+        initial={{ opacity: 0, letterSpacing: "0.5em" }}
+        whileInView={{ opacity: 1, letterSpacing: "0.1em" }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.9, ease: "easeOut" }}
+        className="font-semibold uppercase text-cyan-400"
+      >
         {subtitle}
-      </p>
+      </motion.p>
 
-      <h2 className="text-4xl md:text-5xl font-bold text-white mt-3">
-        {title}
+      <h2
+        aria-label={title}
+        className="mt-3 text-4xl font-bold text-white md:text-6xl"
+      >
+        <RevealText text={title} by="word" stagger={0.1} />
       </h2>
     </div>
   );

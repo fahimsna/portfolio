@@ -1,8 +1,25 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { FaBars, FaTimes, FaFileDownload } from "react-icons/fa";
 
+const navLinks = [
+  { name: "About", href: "#about" },
+  { name: "Experience", href: "#experience" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Contact", href: "#contact" },
+];
+
 const Navbar = () => {
+  const [active, setActive] = useState("#home");
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28 });
+
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -22,28 +39,21 @@ const Navbar = () => {
     };
   }, []);
 
-  const navLinks = [
-    {
-      name: "About",
-      href: "#about",
-    },
-    {
-      name: "Experience",
-      href: "#experience",
-    },
-    {
-      name: "Projects",
-      href: "#projects",
-    },
-    {
-      name: "Skills",
-      href: "#skills",
-    },
-    {
-      name: "Contact",
-      href: "#contact",
-    },
-  ];
+  // Highlight the section crossing the middle of the screen.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        });
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    document
+      .querySelectorAll("section[id]")
+      .forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <motion.nav
@@ -62,7 +72,7 @@ const Navbar = () => {
         left-0
         w-full
         z-50
-        transition-all
+        transition-colors
         duration-300
 
         ${
@@ -78,6 +88,7 @@ const Navbar = () => {
         max-w-7xl
         mx-auto
         px-6
+        lg:px-8
         py-5
         flex
         items-center
@@ -118,14 +129,19 @@ const Navbar = () => {
               transition={{
                 duration: 0.2,
               }}
-              className="
-                text-slate-300
-                hover:text-cyan-400
-                transition
-                font-medium
-                "
+              aria-current={active === link.href ? "true" : undefined}
+              className={`relative py-1 font-medium transition-colors hover:text-cyan-400 ${
+                active === link.href ? "text-cyan-400" : "text-slate-300"
+              }`}
             >
               {link.name}
+              {active === link.href && (
+                <motion.span
+                  layoutId="nav-underline"
+                  className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-cyan-400"
+                  transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                />
+              )}
             </motion.a>
           ))}
 
@@ -141,10 +157,10 @@ const Navbar = () => {
             px-5
             py-2.5
             rounded-xl
-            bg-cyan-500
-            hover:bg-cyan-400
+            bg-cyan-400
+            hover:bg-cyan-300
             transition
-            text-white
+            text-slate-950
             font-semibold
             "
           >
@@ -157,6 +173,8 @@ const Navbar = () => {
 
         <button
           onClick={() => setOpen(!open)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
           className="
           md:hidden
           text-white
@@ -174,15 +192,16 @@ const Navbar = () => {
           <motion.div
             initial={{
               opacity: 0,
-              height: 0,
+              y: -16,
             }}
             animate={{
               opacity: 1,
-              height: "auto",
+              y: 0,
             }}
+            transition={{ duration: 0.2 }}
             exit={{
               opacity: 0,
-              height: 0,
+              y: -16,
             }}
             className="
             md:hidden
@@ -227,8 +246,8 @@ const Navbar = () => {
                 px-5
                 py-3
                 rounded-xl
-                bg-cyan-500
-                text-white
+                bg-cyan-400
+                text-slate-950
                 font-semibold
                 "
               >
@@ -238,6 +257,11 @@ const Navbar = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progress }}
+        className="absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-linear-to-r from-blue-500 to-cyan-400"
+      />
     </motion.nav>
   );
 };

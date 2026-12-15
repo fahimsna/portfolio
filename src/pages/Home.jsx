@@ -1,5 +1,8 @@
+import { MotionConfig } from "framer-motion";
+
 import Navbar from "../components/layout/Navbar";
 import Hero from "../sections/Hero/Hero";
+import Marquee from "../sections/Marquee/Marquee";
 import About from "../sections/About/About";
 import Experience from "../sections/Experience/Experience";
 import Projects from "../sections/Projects/Projects";
@@ -10,9 +13,10 @@ import Footer from "../components/layout/Footer";
 
 const Home = () => {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Navbar />
       <Hero />
+      <Marquee />
       <About />
       <Experience />
       <Skills />
@@ -20,7 +24,7 @@ const Home = () => {
       <Education />
       <Contact />
       <Footer />
-    </>
+    </MotionConfig>
   );
 };
 

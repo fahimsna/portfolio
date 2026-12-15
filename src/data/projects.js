@@ -1,8 +1,15 @@
+import nexplay from "../assets/projects/nexplay.webp";
+import disaster from "../assets/projects/disaster.webp";
+import gontobbo from "../assets/projects/gontobbo.webp";
+import studentms from "../assets/projects/studentms.webp";
+import todo from "../assets/projects/todo.webp";
+import rps from "../assets/projects/rps.webp";
+
 const projects = [
   {
     id: 1,
     title: "NexPlay",
-    category: "Full Stack Web Application",
+    category: "Entertainment Discovery Platform",
     description:
       "A modern full-stack entertainment platform built with React and Node.js, featuring a responsive interface, authentication, API-driven content and a complete web application experience.",
     technologies: [
@@ -22,8 +29,8 @@ const projects = [
       "Vercel",
       "Render",
     ],
-    image:
-      "https://image.thum.io/get/width/1400/crop/850/https://nex-play-mu.vercel.app/",
+    image: nexplay,
+    accent: "#eab308",
     github: "https://github.com/fahimsna/NexPlay",
     live: "https://nex-play-mu.vercel.app/",
   },
@@ -51,8 +58,8 @@ const projects = [
       "Vercel",
       "Render",
     ],
-    image:
-      "https://image.thum.io/get/width/1400/crop/850/https://disaster-relief-coordination-system-steel.vercel.app/",
+    image: disaster,
+    accent: "#f97316",
     github: "https://github.com/fahimsna/disaster-relief-coordination-system",
     live: "https://disaster-relief-coordination-system-steel.vercel.app/",
   },
@@ -60,9 +67,9 @@ const projects = [
   {
     id: 3,
     title: "Gontobbo",
-    category: "Full Stack Web Application",
+    category: "Ride-Sharing Platform",
     description:
-      "A responsive full-stack web application built with React, Node.js and MongoDB, featuring authentication, API-based functionality and a modern user interface.",
+      "A ride-sharing platform that connects passengers with nearby drivers, built with React, Node.js and MongoDB with authentication and a REST API behind a responsive interface.",
     technologies: [
       "React",
       "Vite",
@@ -76,8 +83,8 @@ const projects = [
       "Vercel",
       "Render",
     ],
-    image:
-      "https://image.thum.io/get/width/1400/crop/850/https://gontobbo-chi.vercel.app/",
+    image: gontobbo,
+    accent: "#10b981",
     live: "https://gontobbo-chi.vercel.app/",
   },
 
@@ -101,8 +108,9 @@ const projects = [
       "Git",
       "GitHub",
     ],
-    image:
-      "https://image.thum.io/get/width/1400/crop/850/https://student-management-system-mocha-gamma.vercel.app/",
+    image: studentms,
+    accent: "#3b82f6",
+    github: "https://github.com/fahimsna/Student-Management-System",
     live: "https://student-management-system-mocha-gamma.vercel.app/",
   },
 
@@ -122,8 +130,8 @@ const projects = [
       "GitHub",
       "Vercel",
     ],
-    image:
-      "https://image.thum.io/get/width/1400/crop/850/https://to-do-list-app-pi-steel.vercel.app/",
+    image: todo,
+    accent: "#8b5cf6",
     live: "https://to-do-list-app-pi-steel.vercel.app/",
   },
 
@@ -134,8 +142,8 @@ const projects = [
     description:
       "A lightweight browser-based Rock Paper Scissors game built with HTML, CSS and JavaScript with an interactive and responsive gameplay experience.",
     technologies: ["HTML5", "CSS3", "JavaScript", "Git", "GitHub", "Vercel"],
-    image:
-      "https://image.thum.io/get/width/1400/crop/850/https://rock-paper-scissors-zeta-dun.vercel.app/",
+    image: rps,
+    accent: "#c084fc",
     live: "https://rock-paper-scissors-zeta-dun.vercel.app/",
   },
 ];
