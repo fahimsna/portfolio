@@ -69,7 +69,7 @@ const TypedTitle = () => {
 
 const Portrait = () => (
   <Tilt max={12} className="relative aspect-square w-[min(80vw,27rem)]">
-    <div className="absolute inset-[8%] rounded-full bg-accent/20 blur-3xl" />
+    <div className="absolute inset-[8%] rounded-full bg-accent/15 blur-3xl" />
 
     {/* Orbit: the ring turns, each icon counter-turns to stay upright */}
     <div className="absolute inset-[5%] rounded-full border border-dashed border-accent/40" />
@@ -131,8 +131,8 @@ const Hero = () => {
       id="home"
       className="relative min-h-svh overflow-hidden bg-ink"
     >
-      <div className="aurora pointer-events-none absolute -left-40 top-[5%] h-130 w-130 rounded-full bg-accent/15 blur-[130px]" />
-      <div className="aurora aurora-late pointer-events-none absolute -bottom-40 -right-25 h-130 w-130 rounded-full bg-accent/15 blur-[130px]" />
+      <div className="aurora pointer-events-none absolute -left-40 top-[5%] h-130 w-130 rounded-full bg-accent/10 blur-[130px]" />
+      <div className="aurora aurora-late pointer-events-none absolute -bottom-40 -right-25 h-130 w-130 rounded-full bg-accent/10 blur-[130px]" />
       <Constellation />
 
       <Container>
@@ -177,7 +177,7 @@ const Hero = () => {
                 <Magnetic>
                   <a
                     href="#projects"
-                    className="shine group inline-flex items-center gap-3 rounded-xl bg-snow px-6 py-3 font-semibold text-ink transition hover:bg-accent hover:shadow-[0_0_40px_-6px] hover:shadow-accent/70"
+                    className="shine group inline-flex items-center gap-3 rounded-xl bg-snow px-6 py-3 font-semibold text-ink transition hover:bg-accent hover:shadow-[0_0_40px_-6px] hover:shadow-accent/40"
                   >
                     View My Work
                     <FaArrowRight className="transition-transform group-hover:translate-x-1" />

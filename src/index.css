@@ -8,7 +8,7 @@
   --color-ink: #0a0b0f;
   --color-graphite: #14161d;
   --color-snow: #f4f5f7;
-  --color-accent: #5b7fff;
+  --color-accent: #9ab2e6;
 
   /* Greys are just snow at lower strength */
   --color-soft: color-mix(in srgb, var(--color-snow) 80%, var(--color-ink));
@@ -144,7 +144,7 @@
   pointer-events: none;
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(91 127 255 / 0.14),
+    rgb(154 178 230 / 0.1),
     transparent 70%
   );
   opacity: 0;
@@ -214,14 +214,14 @@
 .skill:hover .skill-icon {
   animation: none;
   color: var(--color-accent);
-  filter: drop-shadow(0 0 16px var(--color-accent));
+  filter: drop-shadow(0 0 16px rgb(154 178 230 / 0.45));
 }
 
 /* Projects */
 .project-glow {
   background-image: radial-gradient(
     80% 110% at 100% 0%,
-    rgb(91 127 255 / 0.2),
+    rgb(154 178 230 / 0.13),
     transparent 70%
   );
 }
@@ -251,7 +251,7 @@
 }
 
 .email-link {
-  background: linear-gradient(90deg, #f4f5f7 0 38%, #5b7fff 50%, #f4f5f7 62%);
+  background: linear-gradient(90deg, #f4f5f7 0 38%, #9ab2e6 50%, #f4f5f7 62%);
   background-size: 250% 100%;
   background-clip: text;
   -webkit-background-clip: text;
@@ -276,7 +276,7 @@
   }
   12% {
     color: var(--color-accent);
-    filter: drop-shadow(0 0 14px var(--color-accent));
+    filter: drop-shadow(0 0 14px rgb(154 178 230 / 0.45));
     transform: scale(1.12);
   }
 }

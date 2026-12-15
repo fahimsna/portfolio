@@ -52,7 +52,7 @@ const Contact = () => {
       id="contact"
       className="relative overflow-hidden bg-ink py-32"
     >
-      <div className="aurora pointer-events-none absolute left-1/2 top-1/4 h-100 w-200 max-w-full -translate-x-1/2 rounded-full bg-accent/15 blur-[130px]" />
+      <div className="aurora pointer-events-none absolute left-1/2 top-1/4 h-100 w-200 max-w-full -translate-x-1/2 rounded-full bg-accent/10 blur-[130px]" />
       <Constellation />
 
       <Container>
