@@ -43,7 +43,7 @@ const Projects = () => {
   });
 
   return (
-    <section id="projects" className="overflow-x-clip bg-[#08111F] py-24 sm:py-28">
+    <section id="projects" className="overflow-x-clip bg-dusk py-24 sm:py-28">
       <Container>
         <SectionTitle subtitle="Portfolio" title="Featured Projects" />
 

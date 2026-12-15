@@ -25,7 +25,7 @@ const TimelineItem = ({
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="lg:sticky lg:top-32 lg:self-start lg:text-right"
       >
-        <h3 className="text-3xl font-bold leading-tight text-white md:text-4xl">
+        <h3 className="text-2xl font-bold leading-tight text-cream md:text-[1.75rem]">
           {role}
         </h3>
 
@@ -34,30 +34,30 @@ const TimelineItem = ({
             href={companyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-block text-xl font-medium text-cyan-400 hover:underline"
+            className="mt-3 inline-block text-lg font-medium text-gold hover:underline"
           >
             {company}
           </a>
         ) : (
-          <p className="mt-3 text-xl font-medium text-cyan-400">{company}</p>
+          <p className="mt-3 text-lg font-medium text-gold">{company}</p>
         )}
 
-        <p className="mt-2 text-slate-400">{duration}</p>
+        <p className="mt-2 text-muted">{duration}</p>
       </motion.div>
 
       <div ref={ref} className="relative pl-10">
         {/* Line fills as you scroll, with a glowing head */}
-        <div className="absolute bottom-0 left-0 top-0 w-0.5 bg-slate-800" />
+        <div className="absolute bottom-0 left-0 top-0 w-0.5 bg-night" />
         <motion.div
           style={{ scaleY: progress }}
-          className="absolute bottom-0 left-0 top-0 w-0.5 origin-top bg-linear-to-b from-blue-500 to-cyan-400"
+          className="absolute bottom-0 left-0 top-0 w-0.5 origin-top bg-linear-to-b from-teal to-gold"
         />
         <motion.div
           style={{ top }}
-          className="absolute -left-1.75 -mt-2 h-4 w-4 rounded-full bg-cyan-300 shadow-[0_0_24px_6px] shadow-cyan-400/50"
+          className="absolute -left-1.75 -mt-2 h-4 w-4 rounded-full bg-gold shadow-[0_0_24px_6px] shadow-gold/50"
         />
 
-        <ul className="space-y-8 py-3">
+        <ul className="space-y-6 py-3">
           {responsibilities.map((item) => (
             <motion.li
               key={item}
@@ -65,7 +65,7 @@ const TimelineItem = ({
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "0px 0px -32% 0px" }}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              className="text-lg leading-8 text-slate-200"
+              className="leading-7 text-soft"
             >
               {item}
             </motion.li>

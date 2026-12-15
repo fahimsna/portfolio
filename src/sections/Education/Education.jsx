@@ -8,7 +8,7 @@ import education from "../../data/education";
 
 const Education = () => {
   return (
-    <section id="education" className="overflow-hidden bg-[#0B1120] py-28">
+    <section id="education" className="overflow-hidden bg-tide py-28">
       <Container>
         <SectionTitle subtitle="Education" title="Academic Journey" />
 
@@ -19,7 +19,7 @@ const Education = () => {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, amount: 1 }}
             transition={{ duration: 1.8, ease: "easeInOut" }}
-            className="absolute left-0 right-0 top-2 hidden h-0.5 origin-left bg-linear-to-r from-cyan-400 via-blue-500 to-transparent lg:block"
+            className="absolute left-0 right-0 top-2 hidden h-0.5 origin-left bg-linear-to-r from-teal via-gold to-transparent lg:block"
           />
 
           <div className="grid gap-8 lg:grid-cols-3">
@@ -35,7 +35,7 @@ const Education = () => {
                     damping: 12,
                     delay: 0.2 + index * 0.5,
                   }}
-                  className="absolute left-8 top-0 hidden h-4.5 w-4.5 rounded-full border-4 border-[#0B1120] bg-cyan-300 shadow-[0_0_20px_4px] shadow-cyan-400/50 lg:block"
+                  className="absolute left-8 top-0 hidden h-4.5 w-4.5 rounded-full border-4 border-tide bg-gold shadow-[0_0_20px_4px] shadow-gold/50 lg:block"
                 />
                 <motion.div
                   initial={{ opacity: 0, y: 60 }}

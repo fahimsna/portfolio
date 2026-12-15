@@ -77,7 +77,7 @@ const Navbar = () => {
 
         ${
           scrolled
-            ? "bg-[#020617]/80 backdrop-blur-xl border-b border-white/10"
+            ? "bg-night/80 backdrop-blur-xl border-b border-line"
             : "bg-transparent"
         }
 
@@ -102,11 +102,11 @@ const Navbar = () => {
           className="
           text-2xl
           font-bold
-          text-white
+          text-cream
           "
         >
           Fahim
-          <span className="text-cyan-400">.</span>
+          <span className="text-gold">.</span>
         </a>
 
         {/* Desktop Menu */}
@@ -130,15 +130,15 @@ const Navbar = () => {
                 duration: 0.2,
               }}
               aria-current={active === link.href ? "true" : undefined}
-              className={`relative py-1 font-medium transition-colors hover:text-cyan-400 ${
-                active === link.href ? "text-cyan-400" : "text-slate-300"
+              className={`relative py-1 text-[15px] font-medium transition-colors hover:text-gold ${
+                active === link.href ? "text-gold" : "text-soft"
               }`}
             >
               {link.name}
               {active === link.href && (
                 <motion.span
                   layoutId="nav-underline"
-                  className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-cyan-400"
+                  className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-coral"
                   transition={{ type: "spring", stiffness: 350, damping: 30 }}
                 />
               )}
@@ -157,10 +157,10 @@ const Navbar = () => {
             px-5
             py-2.5
             rounded-xl
-            bg-cyan-400
-            hover:bg-cyan-300
+            bg-coral
+            hover:bg-sand
             transition
-            text-slate-950
+            text-night
             font-semibold
             "
           >
@@ -177,7 +177,7 @@ const Navbar = () => {
           aria-expanded={open}
           className="
           md:hidden
-          text-white
+          text-cream
           text-2xl
           "
         >
@@ -205,10 +205,10 @@ const Navbar = () => {
             }}
             className="
             md:hidden
-            bg-[#020617]/95
+            bg-night/95
             backdrop-blur-xl
             border-t
-            border-white/10
+            border-line
             "
           >
             <div
@@ -226,8 +226,8 @@ const Navbar = () => {
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="
-                  text-slate-300
-                  hover:text-cyan-400
+                  text-soft
+                  hover:text-gold
                   transition
                   "
                 >
@@ -246,8 +246,8 @@ const Navbar = () => {
                 px-5
                 py-3
                 rounded-xl
-                bg-cyan-400
-                text-slate-950
+                bg-coral
+                text-night
                 font-semibold
                 "
               >
@@ -260,7 +260,7 @@ const Navbar = () => {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-linear-to-r from-blue-500 to-cyan-400"
+        className="absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-linear-to-r from-teal to-gold"
       />
     </motion.nav>
   );

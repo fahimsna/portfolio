@@ -5,20 +5,20 @@ const EducationCard = ({ education }) => {
   return (
     <Tilt
       max={6}
-      className="spotlight group h-full rounded-3xl border border-slate-800 bg-[#111827] p-8 transition-colors duration-300 hover:border-cyan-400/60"
+      className="spotlight group h-full rounded-3xl border border-line bg-card p-8 transition-colors duration-300 hover:border-teal/60"
     >
-      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-400 transition duration-300 group-hover:-rotate-12 group-hover:scale-110">
-        <FaGraduationCap size={26} />
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal/20 text-gold transition duration-300 group-hover:-rotate-12 group-hover:scale-110">
+        <FaGraduationCap size={22} />
       </div>
 
-      <p className="mt-6 font-medium text-cyan-400">{education.duration}</p>
-      <h3 className="mt-2 text-2xl font-bold text-white">
+      <p className="mt-5 text-sm font-medium text-gold">{education.duration}</p>
+      <h3 className="mt-2 text-lg font-bold text-cream">
         {education.institution}
       </h3>
-      <p className="mt-2 text-slate-300">{education.degree}</p>
+      <p className="mt-2 text-sm text-soft">{education.degree}</p>
 
       {education.description && (
-        <p className="mt-4 text-sm leading-6 text-slate-400">
+        <p className="mt-4 text-sm leading-6 text-muted">
           {education.description}
         </p>
       )}

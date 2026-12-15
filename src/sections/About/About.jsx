@@ -27,7 +27,7 @@ const cards = [
   {
     icon: FaCode,
     title: "Full-Stack",
-    text: "React • Node.js • Express • MongoDB",
+    text: "React • Node.js • Express • Laravel • MongoDB",
   },
   {
     icon: FaLaptopCode,
@@ -38,13 +38,13 @@ const cards = [
 
 const About = () => {
   return (
-    <section id="about" className="overflow-x-clip bg-[#08111F] py-28 text-white">
+    <section id="about" className="overflow-x-clip bg-dusk py-28 text-cream">
       <Container>
         <SectionTitle subtitle="Get To Know Me" title="About Me" />
 
         <ScrollWords
           text={portfolioData.about.description}
-          className="mx-auto max-w-4xl text-center font-display text-xl font-medium leading-relaxed text-slate-100 md:text-[1.7rem]"
+          className="mx-auto max-w-3xl text-center font-display text-base font-medium leading-relaxed text-cream md:text-xl md:leading-relaxed"
         />
 
         <div className="mt-20 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -61,12 +61,12 @@ const About = () => {
               }}
               viewport={{ once: true, amount: 0.2 }}
             >
-              <Tilt className="spotlight group h-full rounded-3xl border border-slate-800 bg-[#111827] p-8 transition-colors duration-300 hover:border-cyan-400/60">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-400 transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-cyan-400 group-hover:text-slate-950">
-                  <Icon size={30} />
+              <Tilt className="spotlight group h-full rounded-3xl border border-line bg-card p-8 transition-colors duration-300 hover:border-teal/60">
+                <div className="flex h-13 w-13 items-center justify-center rounded-2xl border border-teal/40 bg-teal/10 text-gold transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-coral group-hover:text-night">
+                  <Icon size={24} />
                 </div>
-                <h3 className="mt-8 text-xl font-bold text-white">{title}</h3>
-                <p className="mt-3 text-[15px] leading-6 text-slate-400">
+                <h3 className="mt-6 text-lg font-bold text-cream">{title}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">
                   {text}
                 </p>
               </Tilt>

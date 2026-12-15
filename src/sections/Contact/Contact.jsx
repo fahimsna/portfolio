@@ -38,10 +38,10 @@ const CopyEmail = () => {
   return (
     <button
       onClick={copy}
-      className="inline-flex cursor-pointer items-center gap-3 rounded-xl border border-slate-700 bg-[#030712]/60 px-6 py-3 font-semibold text-white transition hover:border-cyan-400 hover:text-cyan-400"
+      className="inline-flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-night/60 px-6 py-3 font-semibold text-cream transition hover:border-teal hover:text-gold"
     >
       <span aria-live="polite">{copied ? "Email Copied" : "Copy Email"}</span>
-      {copied ? <FaCheck className="text-cyan-400" /> : <FaCopy />}
+      {copied ? <FaCheck className="text-gold" /> : <FaCopy />}
     </button>
   );
 };
@@ -50,9 +50,9 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#030712] py-32"
+      className="relative overflow-hidden bg-night py-32"
     >
-      <div className="aurora pointer-events-none absolute left-1/2 top-1/4 h-100 w-200 max-w-full -translate-x-1/2 rounded-full bg-cyan-500/15 blur-[130px]" />
+      <div className="aurora pointer-events-none absolute left-1/2 top-1/4 h-100 w-200 max-w-full -translate-x-1/2 rounded-full bg-teal/15 blur-[130px]" />
       <Constellation />
 
       <Container>
@@ -68,7 +68,7 @@ const Contact = () => {
           >
             <a
               href={`mailto:${contact.email}`}
-              className="email-link font-display text-[clamp(1.15rem,5.2vw,4rem)] font-bold tracking-tight"
+              className="email-link font-display text-[clamp(1.1rem,3.4vw,2.5rem)] font-bold tracking-tight"
             >
               {contact.email}
             </a>

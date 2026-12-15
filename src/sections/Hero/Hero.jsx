@@ -64,11 +64,11 @@ const TypedTitle = () => {
   }, [typed, deleting, reduced]);
 
   return (
-    <p className="min-h-10 font-display text-3xl font-bold text-slate-200 md:text-4xl">
+    <p className="min-h-8 font-display text-xl font-bold text-cream md:text-2xl">
       <span className="sr-only">{title}</span>
       <span aria-hidden="true">
         {reduced ? title : typed}
-        <span className="ml-1 inline-block animate-pulse text-cyan-400">|</span>
+        <span className="ml-1 inline-block animate-pulse text-gold">|</span>
       </span>
     </p>
   );
@@ -76,10 +76,10 @@ const TypedTitle = () => {
 
 const Portrait = () => (
   <Tilt max={12} className="relative aspect-square w-[min(80vw,27rem)]">
-    <div className="absolute inset-[8%] rounded-full bg-cyan-400/20 blur-3xl" />
+    <div className="absolute inset-[8%] rounded-full bg-teal/20 blur-3xl" />
 
     {/* Orbit: the ring turns, each icon counter-turns to stay upright */}
-    <div className="absolute inset-[5%] rounded-full border border-dashed border-cyan-400/25" />
+    <div className="absolute inset-[5%] rounded-full border border-dashed border-teal/40" />
     <div className="orbit absolute inset-[5%]">
       {orbitIcons.map(({ icon: Icon, color }, i) => {
         const angle = (i / orbitIcons.length) * Math.PI * 2;
@@ -93,7 +93,7 @@ const Portrait = () => (
             }}
           >
             <span
-              className="orbit-item flex h-full w-full items-center justify-center rounded-full border border-slate-700 bg-[#0B1628] text-xl shadow-lg shadow-black/40"
+              className="orbit-item flex h-full w-full items-center justify-center rounded-full border border-line bg-card text-xl shadow-lg shadow-black/40"
               style={{ color }}
             >
               <Icon />
@@ -111,7 +111,7 @@ const Portrait = () => (
         width="760"
         height="760"
         fetchPriority="high"
-        className="relative h-full w-full rounded-full border-4 border-[#030712] object-cover"
+        className="relative h-full w-full rounded-full border-4 border-night object-cover"
       />
     </div>
   </Tilt>
@@ -137,10 +137,10 @@ const Hero = () => {
     <section
       ref={ref}
       id="home"
-      className="relative min-h-svh overflow-hidden bg-[#030712]"
+      className="relative min-h-svh overflow-hidden bg-night"
     >
-      <div className="aurora pointer-events-none absolute -left-40 top-[5%] h-130 w-130 rounded-full bg-cyan-500/15 blur-[130px]" />
-      <div className="aurora aurora-late pointer-events-none absolute -bottom-40 -right-25 h-130 w-130 rounded-full bg-blue-600/20 blur-[130px]" />
+      <div className="aurora pointer-events-none absolute -left-40 top-[5%] h-130 w-130 rounded-full bg-teal/15 blur-[130px]" />
+      <div className="aurora aurora-late pointer-events-none absolute -bottom-40 -right-25 h-130 w-130 rounded-full bg-coral/15 blur-[130px]" />
       <Constellation />
 
       <Container>
@@ -152,30 +152,30 @@ const Hero = () => {
             <div>
               <motion.p
                 {...rise(0.1)}
-                className="text-lg font-semibold text-cyan-400"
+                className="font-semibold text-gold"
               >
                 Hello, I'm
               </motion.p>
 
               <h1
                 aria-label="Fahim Shahriar Nur"
-                className="mt-3 text-[clamp(2.75rem,7.2vw,6rem)] font-bold leading-[1.02] tracking-tight text-white"
+                className="mt-3 text-[clamp(2.25rem,4.8vw,4rem)] font-bold leading-[1.08] tracking-tight text-cream"
               >
                 <span className="block">
                   <RevealText text="Fahim" delay={0.2} />
                 </span>
-                <span className="block text-cyan-400">
+                <span className="block text-gold">
                   <RevealText text="Shahriar Nur" delay={0.38} />
                 </span>
               </h1>
 
-              <motion.div {...rise(0.9)} className="mt-6">
+              <motion.div {...rise(0.9)} className="mt-4">
                 <TypedTitle />
               </motion.div>
 
               <motion.p
                 {...rise(1)}
-                className="mt-5 max-w-xl text-lg leading-8 text-slate-400"
+                className="mt-5 max-w-lg leading-7 text-muted"
               >
                 I build modern, scalable and responsive web applications using
                 modern full-stack technologies.
@@ -185,7 +185,7 @@ const Hero = () => {
                 <Magnetic>
                   <a
                     href="#projects"
-                    className="shine group inline-flex items-center gap-3 rounded-xl bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 hover:shadow-[0_0_40px_-6px] hover:shadow-cyan-400/70"
+                    className="shine group inline-flex items-center gap-3 rounded-xl bg-coral px-6 py-3 font-semibold text-night transition hover:bg-sand hover:shadow-[0_0_40px_-6px] hover:shadow-coral/70"
                   >
                     View My Work
                     <FaArrowRight className="transition-transform group-hover:translate-x-1" />
@@ -195,7 +195,7 @@ const Hero = () => {
                 <Magnetic>
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-3 rounded-xl border border-slate-700 bg-[#030712]/60 px-6 py-3 font-semibold text-white transition hover:border-cyan-400 hover:text-cyan-400"
+                    className="inline-flex items-center gap-3 rounded-xl border border-line bg-night/60 px-6 py-3 font-semibold text-cream transition hover:border-teal hover:text-gold"
                   >
                     Contact Me
                     <FaEnvelope />
@@ -214,7 +214,7 @@ const Hero = () => {
                     target={href.startsWith("http") ? "_blank" : undefined}
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="p-3 text-xl text-slate-400 transition hover:-translate-y-1 hover:text-cyan-400"
+                    className="p-3 text-xl text-muted transition hover:-translate-y-1 hover:text-gold"
                   >
                     <Icon />
                   </a>

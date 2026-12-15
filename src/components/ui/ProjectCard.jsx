@@ -80,13 +80,13 @@ const Preview = ({ project, className = "" }) => (
     target="_blank"
     rel="noopener noreferrer"
     aria-label={`Open ${project.title}`}
-    className={`preview flex flex-col overflow-hidden border border-white/10 bg-slate-900 ${className}`}
+    className={`preview flex flex-col overflow-hidden border border-line bg-night ${className}`}
   >
-    <span className="flex h-8 shrink-0 items-center gap-1.5 bg-slate-800 px-3">
+    <span className="flex h-8 shrink-0 items-center gap-1.5 bg-night px-3">
       <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
       <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
       <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
-      <span className="ml-3 min-w-0 truncate rounded-full bg-slate-900/70 px-3 py-0.5 text-[11px] text-slate-400">
+      <span className="ml-3 min-w-0 truncate rounded-full bg-night/70 px-3 py-0.5 text-[11px] text-muted">
         {new URL(project.live).host}
       </span>
     </span>
@@ -106,11 +106,11 @@ const Details = ({ project }) => (
       {project.category}
     </p>
 
-    <h3 className="mt-2 text-3xl font-bold text-white lg:text-4xl">
+    <h3 className="mt-2 text-2xl font-bold text-cream lg:text-[1.75rem]">
       {project.title}
     </h3>
 
-    <p className="mt-4 leading-7 text-slate-300">{project.description}</p>
+    <p className="mt-3 text-[15px] leading-7 text-soft">{project.description}</p>
 
     <div className="mt-5 flex flex-wrap gap-2">
       {project.technologies
@@ -118,9 +118,9 @@ const Details = ({ project }) => (
         .map((tech) => (
           <span
             key={tech}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/70 bg-slate-950/50 px-2.5 py-1.5 text-xs text-slate-300"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line/70 bg-night/50 px-2.5 py-1.5 text-xs text-soft"
           >
-            <span className={techColors[tech] || "text-slate-400"}>
+            <span className={techColors[tech] || "text-muted"}>
               {techIcons[tech] || <FaCode />}
             </span>
             {tech}
@@ -133,7 +133,7 @@ const Details = ({ project }) => (
         href={project.live}
         target="_blank"
         rel="noopener noreferrer"
-        className="shine inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300"
+        className="shine inline-flex items-center gap-2 rounded-xl bg-coral px-4 py-2.5 text-sm font-semibold text-night transition hover:bg-sand"
       >
         Live Demo
         <FaExternalLinkAlt className="text-xs" />
@@ -144,7 +144,7 @@ const Details = ({ project }) => (
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-600 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-400 hover:text-cyan-400"
+          className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-cream transition hover:border-teal hover:text-gold"
         >
           <FaGithub />
           GitHub
@@ -164,7 +164,7 @@ const ProjectCard = ({ project, wide = false }) => {
     return (
       <article
         style={glow}
-        className="project-wide grid grid-cols-1 overflow-hidden rounded-3xl border border-slate-700/60 bg-[#0B1628] shadow-2xl shadow-black/50 lg:grid-cols-[0.85fr_1.15fr]"
+        className="project-wide grid grid-cols-1 overflow-hidden rounded-3xl border border-line/60 bg-card shadow-2xl shadow-black/50 lg:grid-cols-[0.85fr_1.15fr]"
       >
         <div className="order-2 flex min-w-0 flex-col justify-center p-6 sm:p-10 lg:order-1">
           <Details project={project} />
@@ -182,7 +182,7 @@ const ProjectCard = ({ project, wide = false }) => {
   return (
     <article
       style={glow}
-      className="flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-700/60 bg-[#0B1628]"
+      className="flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-line/60 bg-card"
     >
       <div className="px-6 pt-6 sm:px-8 sm:pt-8">
         <Preview project={project} className="h-56 rounded-2xl sm:h-72" />

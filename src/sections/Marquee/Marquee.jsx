@@ -10,7 +10,7 @@ import {
   useVelocity,
 } from "framer-motion";
 
-const words = ["React", "Node.js", "Express", "MongoDB", "Tailwind", "MySQL"];
+const words = ["React", "Node.js", "Express", "Laravel", "MongoDB", "Tailwind", "MySQL", "JavaScript"];
 
 /* Oversized stack names. Scrolling speeds the band up and flips its direction. */
 const Marquee = () => {
@@ -44,7 +44,7 @@ const Marquee = () => {
   return (
     <div
       aria-hidden="true"
-      className="overflow-hidden border-y border-slate-800/80 bg-[#030712] py-6 md:py-8"
+      className="overflow-hidden border-y border-line/80 bg-night py-6 md:py-8"
     >
       <motion.div
         style={{ x, skewX: reduced ? 0 : skewX }}
@@ -55,12 +55,12 @@ const Marquee = () => {
             {[...words, ...words].map((word, i) => (
               <span
                 key={i}
-                className={`flex items-center whitespace-nowrap font-display text-5xl font-bold md:text-7xl ${
-                  i % 2 ? "text-outline" : "text-slate-200"
+                className={`flex items-center whitespace-nowrap font-display text-3xl font-bold md:text-5xl ${
+                  i % 2 ? "text-outline" : "text-cream"
                 }`}
               >
                 {word}
-                <span className="mx-8 h-3 w-3 rounded-full bg-cyan-400 md:mx-12" />
+                <span className="mx-8 h-2 w-2 rounded-full bg-coral md:mx-12" />
               </span>
             ))}
           </div>

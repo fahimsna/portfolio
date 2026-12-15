@@ -9,14 +9,14 @@ const SectionTitle = ({ title, subtitle }) => {
         whileInView={{ opacity: 1, letterSpacing: "0.1em" }}
         viewport={{ once: true }}
         transition={{ duration: 0.9, ease: "easeOut" }}
-        className="font-semibold uppercase text-cyan-400"
+        className="text-sm font-semibold uppercase text-gold"
       >
         {subtitle}
       </motion.p>
 
       <h2
         aria-label={title}
-        className="mt-3 text-4xl font-bold text-white md:text-6xl"
+        className="mt-3 text-3xl font-bold text-cream md:text-[2.5rem]"
       >
         <RevealText text={title} by="word" stagger={0.1} />
       </h2>

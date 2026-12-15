@@ -2,6 +2,23 @@
 
 @theme {
   --font-display: "Space Grotesk", sans-serif;
+
+  /* Palette: coolors.co/palette/264653-2a9d8f-e9c46a-f4a261-e76f51 */
+  --color-teal: #2a9d8f;
+  --color-gold: #e9c46a;
+  --color-sand: #f4a261;
+  --color-coral: #e76f51;
+
+  /* Surfaces: #264653 and darker shades of it */
+  --color-night: #12232b;
+  --color-dusk: #162c35;
+  --color-tide: #1a343f;
+  --color-card: #213e4a;
+  --color-line: #37596a;
+
+  --color-cream: #faf4e6;
+  --color-soft: #d6dfdd;
+  --color-muted: #a8bbbf;
 }
 
 /* In the base layer so Tailwind utilities can override these defaults. */
@@ -22,8 +39,8 @@
 
     font-family: "Inter", sans-serif;
 
-    background: #020617;
-    color: #f8fafc;
+    background: var(--color-night);
+    color: var(--color-cream);
 
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -68,8 +85,8 @@
 ================================ */
 
 ::selection {
-  background: #22d3ee;
-  color: #020617;
+  background: var(--color-gold);
+  color: var(--color-night);
 }
 
 /* ================================
@@ -81,20 +98,20 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: var(--color-night);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: var(--color-line);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: var(--color-teal);
 }
 
 :focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--color-gold);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -114,8 +131,8 @@
 
 .text-outline {
   /* Fill painted over the stroke hides the font's overlapping contours. */
-  color: #030712;
-  -webkit-text-stroke: 3px #3b5673;
+  color: var(--color-night);
+  -webkit-text-stroke: 3px #3f6b76;
   paint-order: stroke fill;
 }
 
@@ -132,7 +149,7 @@
   pointer-events: none;
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(34 211 238 / 0.16),
+    rgb(233 196 106 / 0.14),
     transparent 70%
   );
   opacity: 0;
@@ -177,12 +194,12 @@
 
 .ring-sweep {
   background: conic-gradient(
-    #1e3a5f,
-    #22d3ee 20%,
-    #3b82f6 35%,
-    #1e3a5f 55%,
-    #22d3ee 80%,
-    #1e3a5f
+    #264653,
+    #2a9d8f 20%,
+    #e9c46a 40%,
+    #f4a261 60%,
+    #e76f51 80%,
+    #264653
   );
   animation: spin 6s linear infinite;
 }
@@ -195,10 +212,10 @@
   animation-delay: -7s;
 }
 
-/* Skills: 14 icons, 0.32s apart, so the wave loops seamlessly at 4.48s */
+/* Skills: 18 icons, 0.32s apart, so the wave loops seamlessly at 5.76s */
 .skill-icon {
-  color: #64748b;
-  animation: skill-wave 4.48s var(--delay) infinite both;
+  color: #7d979e;
+  animation: skill-wave 5.76s var(--delay) infinite both;
 }
 
 .skill:hover .skill-icon {
@@ -233,7 +250,7 @@
 }
 
 .email-link {
-  background: linear-gradient(90deg, #f8fafc 0 40%, #22d3ee 50%, #f8fafc 60%);
+  background: linear-gradient(90deg, #faf4e6 0 35%, #e9c46a 45%, #e76f51 55%, #faf4e6 65%);
   background-size: 250% 100%;
   background-clip: text;
   -webkit-background-clip: text;
@@ -252,7 +269,7 @@
   0%,
   34%,
   100% {
-    color: #64748b;
+    color: #7d979e;
     filter: none;
     transform: none;
   }
